@@ -1,5 +1,5 @@
 {
-  "name": "@bnuuy/audio-capture",
+  "name": "@ventsin/audio-capture",
   "version": "0.1.0",
   "description": "Selective application-audio capture (PipeWire on Linux, WASAPI process loopback on Windows) — native N-API addon",
   "main": "dist/index.js",

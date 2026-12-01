@@ -1,5 +1,5 @@
 /**
- * @bnuuy/audio-capture — selective application-audio capture (native addon wrapper).
+ * @ventsin/audio-capture — selective application-audio capture (native addon wrapper).
  *
  * Taps specific applications' audio non-invasively (PipeWire on Linux, WASAPI
  * process loopback on Windows) and exposes it as interleaved Float32 PCM. The

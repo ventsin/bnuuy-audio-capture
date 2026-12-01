@@ -1,17 +1,17 @@
-# @bnuuy/audio-capture
+# @ventsin/audio-capture
 
 Selective **application-audio capture** — tap a specific app's audio
 non-invasively ("share this window's sound", "all sound except the app you're
 sharing to"). Native C++ **N-API** addon: **PipeWire** (Linux) and **WASAPI
 process loopback** (Windows).
 
-Built for [Bnuuy](https://github.com/ventsin/bnuuy-audio-capture)'s
-screen-share audio, usable anywhere you need per-app PCM in Node or Electron.
+Built for the Bnuuy desktop client's screen-share audio, usable anywhere you
+need per-app PCM in Node or Electron.
 
 ## Install
 
 ```bash
-npm install @bnuuy/audio-capture
+npm install @ventsin/audio-capture
 ```
 
 Prebuilt binaries ship for `linux-x64` and `win32-x64`. The addon is
@@ -27,7 +27,7 @@ every Node ≥ 18 and Electron version — no toolchain needed at install time.
 ## API
 
 ```ts
-import { AudioCapture } from "@bnuuy/audio-capture";
+import { AudioCapture } from "@ventsin/audio-capture";
 
 const cap = new AudioCapture();
 cap.on("sources", (srcs) => console.log(srcs));   // app audio appears/leaves
