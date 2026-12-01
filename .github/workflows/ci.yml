@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - run: npm ci
+
+      # PipeWire headers for the Linux backend (WASAPI headers ship with the
+      # Windows SDK, so Windows needs nothing extra).
+      - name: Install PipeWire dev headers
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libpipewire-0.3-dev libspa-0.2-dev
+
+      - name: Build TypeScript
+        run: npm run build:ts
+
+      - name: Build native addon
+        run: npm run build:native
+
+      - name: Smoke test (addon loads)
+        run: node -e "const m = require('./dist/index.js'); const c = new m.AudioCapture(); console.log('native addon OK:', typeof c.start === 'function' && typeof c.setSelected === 'function')"
+
+      # Grab a fresh Windows binary from any run without a Windows box.
+      - name: Upload built binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-${{ matrix.os }}
+          path: build/Release/*.node
+          if-no-files-found: error

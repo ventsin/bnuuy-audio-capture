@@ -1,0 +1,66 @@
+{
+  "name": "@bnuuy/audio-capture",
+  "version": "0.1.0",
+  "description": "Selective application-audio capture (PipeWire on Linux, WASAPI process loopback on Windows) — native N-API addon",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "native",
+    "prebuilds",
+    "CMakeLists.txt",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build:native": "cmake-js build",
+    "build:ts": "tsc -p tsconfig.json",
+    "build": "npm run build:native && npm run build:ts",
+    "rebuild": "cmake-js rebuild && npm run build:ts",
+    "make-prebuild": "npm run build:native && node scripts/prebuild.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "example": "tsx examples/headless.ts",
+    "tui": "tsx examples/tui.ts",
+    "prepack": "npm run build:ts"
+  },
+  "keywords": [
+    "audio",
+    "capture",
+    "loopback",
+    "application-audio",
+    "per-app-audio",
+    "pipewire",
+    "wasapi",
+    "native",
+    "n-api",
+    "napi",
+    "addon",
+    "electron",
+    "screen-share"
+  ],
+  "author": "ventsin",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ventsin/bnuuy-audio-capture.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ventsin/bnuuy-audio-capture/issues"
+  },
+  "homepage": "https://github.com/ventsin/bnuuy-audio-capture#readme",
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@types/blessed": "^0.1.27",
+    "@types/node": "^22.0.0",
+    "blessed": "^0.1.81",
+    "cmake-js": "^8.0.0",
+    "node-addon-api": "^8.8.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}
